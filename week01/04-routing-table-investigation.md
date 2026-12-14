@@ -22,3 +22,17 @@ nimesha@inspiron-3576:~$ ip route get 8.8.8.8
     cache 
 
 
+---
+
+## Findings
+
+- **Current host IP/Subnet**: `192.168.1.112/24` (private home network, DHCP)
+- **Default gateway**: `192.168.1.1` via `wlp3s0`
+- **Local subnet route**: `192.168.1.0/24` reached directly over Wi-Fi
+- **Internet path for `8.8.8.8`**: via `192.168.1.1`, source `192.168.1.112`
+- **Virtual networks**: Docker (`172.17–20.0.0/16`) and KVM (`192.168.122.0/24`) routes exist but are `linkdown` (inactive)
+
+### Security Implications
+- Default route is learned via DHCP (`proto dhcp`) → vulnerable to **rogue DHCP / gateway hijacking**
+- Anyone controlling `192.168.1.1` can inspect or redirect all outbound internet traffic (Man-in-the-Middle risk)
+- Inactive Docker/KVM bridges become internal attack surfaces when containers or VMs are started
