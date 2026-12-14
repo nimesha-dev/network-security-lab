@@ -1,0 +1,23 @@
+# Large packet captures — add only specific ones intentionally
+*.pcap
+*.pcapng
+
+# Sensitive or transient files
+*.key
+*.pem
+*.env
+*.log
+.DS_Store
+
+# Temporary
+*.tmp
+*.swp
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# System
+Thumbs.db
